@@ -38,7 +38,7 @@
   .boton.borde{background:transparent;border:2px solid #fff;padding:10px 24px}
 
   /* Secciones */
-  .seccion{max-width:1000px;margin:0 auto;padding:50px 20px 20px;text-align:justify;hyphens:auto}
+  .seccion{max-width:1000px;margin:0 auto;padding:50px 20px 20px;text-align:justify;hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:normal}
   .etiqueta{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--acero);margin:0 0 8px;text-align:left}
   h2{font-size:34px;color:var(--pizarra);margin:0 0 24px;text-align:left}
   h3{font-size:24px;color:var(--pizarra);margin:36px 0 12px;text-align:left}
@@ -46,16 +46,17 @@
   h5{font-size:18px;color:var(--pizarra);margin:22px 0 10px;text-align:left}
   p{font-size:17px;line-height:1.7;margin:0 0 14px}
   .grande p, p.grande{font-size:18px}
-  ul{font-size:17px;line-height:1.8;padding-left:22px;text-align:left}
-  .nota{background:var(--niebla);border-left:5px solid var(--salvia);padding:22px 28px;margin:22px 0}
+  ul{font-size:17px;line-height:1.8;padding-left:22px;text-align:justify}
+  .nota{background:var(--niebla);border-left:5px solid var(--salvia);padding:22px 28px;margin:22px 0;text-align:center}
+  .nota h4,.nota h5{text-align:center}
   .nota h4,.nota h5{margin-top:0}
   .nota p:last-child{margin-bottom:0}
   .pequeno{font-size:14px;color:var(--acero)}
   hr.separador{border:0;border-top:1px solid var(--linea);max-width:1000px;margin:40px auto 0}
 
   /* Recuadros de datos */
-  .datos{text-align:center;margin:18px 0 10px}
-  .dato{display:inline-block;vertical-align:top;width:220px;background:#fff;border-top:4px solid var(--acero);padding:16px 20px;margin:0 6px 12px;text-align:left}
+  .datos{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:12px;margin:18px 0 22px}
+  .dato{flex:0 0 auto;width:220px;background:#fff;border-top:4px solid var(--acero);padding:16px 20px;margin:0;text-align:center;display:flex;flex-direction:column;justify-content:center}
   .dato:nth-child(even){border-top-color:var(--salvia)}
   .dato .t{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--acero);margin:0 0 6px}
   .dato .v{font-size:20px;font-weight:700;color:var(--pizarra);margin:0}
@@ -65,7 +66,7 @@
 
   /* Tablas */
   table{width:100%;border-collapse:collapse;background:#fff;font-size:16px;margin:0 auto 10px}
-  th{background:var(--acero);color:#fff;padding:12px 10px;border:1px solid var(--linea);text-align:center}
+  th{background:var(--encabezado);color:#fff;padding:12px 10px;border:1px solid var(--linea);text-align:center}
   td{padding:10px;border:1px solid var(--linea);text-align:center}
   td:first-child{font-weight:700}
   .tabla-pie{font-size:13px;color:var(--acero);text-align:center;line-height:1.6}
