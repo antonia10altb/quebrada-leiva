@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tesis – Quebrada de Leiva, Vicuña</title>
+<meta name="description" content="Caracterización topográfica y simulación de escorrentía superficial mediante técnicas de Geomensura y Geomática para la propuesta de una obra de defensa fluvial en la Quebrada de Leiva, Vicuña.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --fondo:#F7F8F6; --texto:#2F3437; --pizarra:#3B4D5C; --acero:#5B7A8C;
+    --salvia:#8A9E8C; --niebla:#E6E9E7; --encabezado:#7A8F7C; --linea:#B0C0C9;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--fondo);color:var(--texto);font-family:Carlito,Calibri,"Segoe UI",Arial,sans-serif}
+  a{color:var(--acero)}
+  img{max-width:100%;height:auto;display:block;margin:0 auto}
+
+  /* Encabezado */
+  header{background:var(--encabezado);position:sticky;top:0;z-index:10}
+  .barra{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:10px 20px;flex-wrap:wrap}
+  .barra img{height:34px;margin:0}
+  .barra .nombre{color:#fff;font-size:20px;margin-right:auto}
+  nav a{color:#fff;text-decoration:none;font-size:15px;margin-left:14px;opacity:.9}
+  nav a:hover{opacity:1;text-decoration:underline}
+
+  /* Portada */
+  .portada{background:url("img/portada.jpg") center/cover no-repeat;min-height:620px;display:flex;align-items:center}
+  .portada .contenido{max-width:1200px;width:100%;margin:0 auto;padding:60px 20px}
+  .portada .caja{max-width:820px}
+  .sobretitulo{font-size:14px;letter-spacing:2px;text-transform:uppercase;color:#E6E9E7;margin:0 0 12px}
+  .portada h1{font-size:52px;line-height:1.1;color:#fff;margin:0 0 20px}
+  .portada .subtitulo{font-size:20px;color:#fff;line-height:1.5;border-left:4px solid var(--salvia);padding-left:16px;margin:0 0 22px}
+  .portada .autores{font-size:15px;color:#E6E9E7;margin:0 0 28px}
+  .boton{display:inline-block;background:var(--salvia);color:#fff;font-size:16px;font-weight:700;padding:12px 26px;border-radius:4px;text-decoration:none;margin:0 12px 10px 0}
+  .boton.borde{background:transparent;border:2px solid #fff;padding:10px 24px}
+
+  /* Secciones */
+  .seccion{max-width:1000px;margin:0 auto;padding:50px 20px 20px;text-align:justify;hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:normal}
+  .etiqueta{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--acero);margin:0 0 8px;text-align:left}
+  h2{font-size:34px;color:var(--pizarra);margin:0 0 24px;text-align:left}
+  h3{font-size:24px;color:var(--pizarra);margin:36px 0 12px;text-align:left}
+  h4{font-size:20px;color:var(--pizarra);margin:26px 0 12px;text-align:left}
+  h5{font-size:18px;color:var(--pizarra);margin:22px 0 10px;text-align:left}
+  p{font-size:17px;line-height:1.7;margin:0 0 14px}
+  .grande p, p.grande{font-size:18px}
+  ul{font-size:17px;line-height:1.8;padding-left:22px;text-align:justify}
+  .nota{background:var(--niebla);border-left:5px solid var(--salvia);padding:22px 28px;margin:22px 0}
+  .nota p{text-align:justify}
+  .nota h4,.nota h5{text-align:center}
+  .nota h4,.nota h5{margin-top:0}
+  .nota p:last-child{margin-bottom:0}
+  .pequeno{font-size:14px;color:var(--acero)}
+  hr.separador{border:0;border-top:1px solid var(--linea);max-width:1000px;margin:40px auto 0}
+
+  /* Recuadros de datos */
+  .datos{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:12px;margin:18px 0 22px}
+  .dato{flex:0 0 auto;width:220px;background:#fff;border-top:4px solid var(--acero);padding:16px 20px;margin:0;text-align:center;display:flex;flex-direction:column;justify-content:center}
+  .dato:nth-child(even){border-top-color:var(--salvia)}
+  .dato .t{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--acero);margin:0 0 6px}
+  .dato .v{font-size:20px;font-weight:700;color:var(--pizarra);margin:0}
+  .dato .s{font-size:12px;color:var(--acero);margin:4px 0 0}
+  .franja{font-size:0;margin:10px 0 6px}
+  .franja span{display:inline-block;height:12px}
+
+  /* Tablas */
+  table{width:100%;border-collapse:collapse;background:#fff;font-size:16px;margin:0 auto 10px}
+  th{background:var(--encabezado);color:#fff;padding:12px 10px;border:1px solid var(--linea);text-align:center}
+  td{padding:10px;border:1px solid var(--linea);text-align:center}
+  td:first-child{font-weight:700}
+  .tabla-pie{font-size:13px;color:var(--acero);text-align:center;line-height:1.6}
+
+  .figura{margin:20px 0}
+  .centro{text-align:center}
+  footer{background:var(--pizarra);color:#E6E9E7;text-align:center;padding:28px 20px;margin-top:60px;font-size:15px}
+
+  @media (max-width:700px){
+    .portada h1{font-size:38px}
+    nav{width:100%}
+    nav a{margin:0 12px 0 0}
+    h2{font-size:28px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="barra">
+    <img src="img/logo_inacap.png" alt="INACAP">
+    <span class="nombre">Tesis – Quebrada de Leiva, Vicuña</span>
+    <nav>
+      <a href="#introduccion">Introducción</a>
+      <a href="#area">Área de estudio</a>
+      <a href="#metodologia">Metodología</a>
+      <a href="#desarrollo">Desarrollo</a>
+      <a href="#productos">Productos</a>
+    </nav>
+  </div>
+</header>
+
+<!-- PORTADA -->
+<section class="portada">
+  <div class="contenido">
+    <div class="caja">
+      <p class="sobretitulo">Proyecto de título · Ingeniería en Geomensura y Geomática · INACAP 2026</p>
+      <h1>Quebrada de Leiva, Vicuña</h1>
+      <p class="subtitulo">Caracterización topográfica y simulación de escorrentía superficial mediante técnicas de Geomensura y Geomática para la propuesta de una obra de defensa fluvial</p>
+      <p class="autores">Krishna Bórquez · Fabiola Gutiérrez · Antonia Trujillo &nbsp;|&nbsp; Docente guía: Eduardo Araya Vidal</p>
+      <a class="boton" href="#productos">Ver resultados</a>
+      <a class="boton borde" href="docs/tesis_quebrada_de_leiva.pdf" target="_blank" rel="noopener">Descargar tesis (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<!-- 01 INTRODUCCIÓN -->
+<section class="seccion" id="introduccion">
+  <p class="etiqueta">01 · Introducción</p>
+  <h2>Quebrada de Leiva: contexto y necesidad de estudio</h2>
+  <p class="grande">La comuna de Vicuña tiene un territorio de valles, sectores montañosos y una amplia red de quebradas que se activan con precipitaciones intensas. Entre ellas, la <b>Quebrada de Leiva</b> es una de las más críticas, por su cercanía con sectores habitados y con la principal vía de conexión del valle.</p>
+  <p class="grande">Cuando la quebrada se activa, arrastra agua, sedimentos y material fluvial que han afectado viviendas e interrumpido el tránsito vehicular. En esos casos, la Municipalidad ha tenido que intervenir para mantener la conectividad hacia el interior del Valle de Elqui.</p>
+
+  <div class="nota">
+    <h4>Problemática</h4>
+    <p>La Ilustre Municipalidad de Vicuña, a través de la <b>Secretaría Comunal de Planificación (SECPLAN)</b>, necesita actualizar la información geoespacial de la comuna.</p>
+    <p>En la Quebrada de Leiva no existe información topográfica actualizada que muestre las condiciones actuales del cauce, permita reconocer las zonas críticas y sirva de base para definir medidas de mitigación.</p>
+  </div>
+
+  <h3>Objetivo general</h3>
+  <p class="grande">Desarrollar una caracterización topográfica de la Quebrada de Leiva mediante técnicas integrales de Geomensura y Geomática, complementada con una simulación digital de la escorrentía, para identificar sectores críticos y formular una propuesta de obra de defensa fluvial que apoye la planificación y gestión preventiva de la comuna de Vicuña.</p>
+
+  <h3>¿Qué hicimos?</h3>
+  <ul>
+    <li>Red de puntos de control con GNSS en modo estático.</li>
+    <li>Levantamiento fotogramétrico con dron (PPK), a partir del cual se obtuvieron el ortomosaico, la nube de puntos y el MDT.</li>
+    <li>Perfiles longitudinales, secciones transversales y catastro del muro de gaviones.</li>
+    <li>Análisis multitemporal del cauce con imágenes satelitales e índices espectrales.</li>
+    <li>Simulación de escorrentía para identificar sectores críticos de desborde.</li>
+    <li>Diagnóstico integrado, planos, informe técnico y diseño conceptual del muro de gaviones.</li>
+  </ul>
+</section>
+
+<hr class="separador">
+
+<!-- 02 ÁREA DE ESTUDIO -->
+<section class="seccion" id="area">
+  <p class="etiqueta">02 · Área de estudio</p>
+  <h2>Ubicación y contexto territorial</h2>
+  <p class="grande">La Región de Coquimbo es un territorio de transición entre el desierto de Atacama y el clima mediterráneo de la zona central. Dentro de ella, la comuna de Vicuña ocupa el sector interior del Valle de Elqui, con clima de estepa cálido en sus valles, y limita al oriente con la República Argentina.</p>
+  <p class="grande">El área de estudio corresponde al tramo inferior de la Quebrada de Leiva. Su cauce baja en dirección norte-sur desde los cerros precordilleranos hasta desembocar en el río Elqui y, en ese recorrido, bordea el límite urbano de Vicuña y se cruza con la Ruta 41-CH.</p>
+  <div class="datos">
+    <div class="dato"><p class="t">Superficie comunal</p><p class="v">7.610 km²</p></div>
+    <div class="dato"><p class="t">Distancia a La Serena</p><p class="v">≈ 61 km al oriente</p></div>
+    <div class="dato"><p class="t">Población comunal</p><p class="v">28.047 hab.</p></div>
+    <div class="dato"><p class="t">Altitud media de Vicuña</p><p class="v">620 m s.n.m.</p></div>
+  </div>
+  <div class="figura"><img src="img/emplazamiento.jpg" alt="Emplazamiento territorial de la Quebrada de Leiva" loading="lazy"></div>
+</section>
+
+<hr class="separador">
+
+<!-- 03 METODOLOGÍA -->
+<section class="seccion" id="metodologia">
+  <p class="etiqueta">03 · Metodología</p>
+  <h2>Integración de técnicas de Geomensura y Geomática</h2>
+  <p class="grande">El proyecto integró cinco disciplinas: geodesia, fotogrametría, topografía, catastro y teledetección. Se desarrolló en cuatro etapas: adquisición, modelación, análisis e integración. El siguiente flujo de trabajo muestra cómo los resultados de cada técnica se complementan hasta llegar al diagnóstico integrado de la Quebrada de Leiva y a sus entregables finales.</p>
+  <div class="figura"><img src="img/diagrama_flujo_HD_color.png" alt="Diagrama de flujo integrado de la metodología" loading="lazy"></div>
+</section>
+
+<hr class="separador">
+
+<!-- 04 DESARROLLO -->
+<section class="seccion" id="desarrollo">
+  <p class="etiqueta">04 · Desarrollo</p>
+  <h2>Desarrollo por técnica</h2>
+  <p class="grande">Se presenta el trabajo de terreno y el procesamiento de cada técnica, siguiendo el orden en que se generaron los datos: desde el control geodésico que dio soporte al levantamiento hasta los modelos que permitieron analizar la Quebrada de Leiva.</p>
+
+  <!-- 4.1 -->
+  <h3>4.1 Control geodésico</h3>
+  <h4>Medición GNSS en terreno</h4>
+  <p>La campaña se realizó el 26 de septiembre de 2026 en dos etapas. Primero, se efectuó una observación estática sobre el vértice de referencia LE-12, procesada respecto de la estación activa TOLO del Instituto Geográfico Militar (IGM), ubicada a 19,3 km.</p>
+  <p>Luego, con LE-12 como base, se midieron los seis puntos de control terrestre (GCP) distribuidos a lo largo de la quebrada, mediante observaciones relativas de doble frecuencia con las constelaciones GPS y GLONASS.</p>
+  <div class="datos">
+    <div class="dato"><p class="t">Sesión LE-12</p><p class="v">3 h 06 min</p></div>
+    <div class="dato"><p class="t">Sesiones GCP</p><p class="v">10 – 12 min</p></div>
+    <div class="dato"><p class="t">Equipo</p><p class="v">Topcon HiPer SR</p></div>
+  </div>
+  <div class="figura"><img src="img/fotos_gnss.jpg" alt="Medición GNSS en terreno" loading="lazy"></div>
+
+  <h4>Resultados del procesamiento</h4>
+  <p>El procesamiento en MAGNET Tools permitió actualizar las coordenadas de LE-12 y, a partir de ellas, obtener las de los seis puntos de control, con una óptima geometría satelital y baja dispersión en las soluciones.</p>
+  <div class="datos">
+    <div class="dato"><p class="t">PDOP</p><p class="v">&lt; 4</p></div>
+    <div class="dato"><p class="t">RMS líneas base GCP</p><p class="v">0,001 m</p></div>
+    <div class="dato"><p class="t">Puntos de control</p><p class="v">LE-12 + 6 GCP</p></div>
+  </div>
+  <h5>Coordenadas obtenidas mediante procesamiento GNSS</h5>
+  <table style="max-width:820px">
+    <thead><tr><th>Vértice</th><th>Este (m)</th><th>Norte (m)</th><th>Altura ortométrica (m)</th></tr></thead>
+    <tbody>
+      <tr><td>LE-12</td><td>336395,871</td><td>6677339,222</td><td>680,911</td></tr>
+      <tr><td>GCP_01</td><td>336150,513</td><td>6677885,396</td><td>711,869</td></tr>
+      <tr><td>GCP_02</td><td>336138,263</td><td>6677624,639</td><td>699,419</td></tr>
+      <tr><td>GCP_03</td><td>336270,878</td><td>6677272,172</td><td>680,261</td></tr>
+      <tr><td>GCP_04</td><td>336327,560</td><td>6676886,225</td><td>654,426</td></tr>
+      <tr><td>GCP_05</td><td>336297,051</td><td>6676659,569</td><td>645,831</td></tr>
+      <tr><td>GCP_06</td><td>336397,727</td><td>6676308,491</td><td>631,204</td></tr>
+    </tbody>
+  </table>
+  <p class="tabla-pie">Sistema SIRGAS · UTM Huso 19 Sur · Alturas ortométricas referidas al modelo geoidal EGM2008<br>Vértice LE-12 vinculado a la estación activa TOLO (IGM) · Fuente: elaboración propia a partir de informes de MAGNET Tools</p>
+
+  <!-- 4.2 -->
+  <h3>4.2 Levantamiento fotogramétrico</h3>
+  <h4>Vuelo con dron en terreno</h4>
+  <p>El vuelo se planificó en DJI Pilot 2 y se ejecutó con un dron DJI Mavic 3 Enterprise, cubriendo el cauce y una franja adicional en ambos márgenes de la quebrada. Durante la operación se supervisaron la trayectoria, el estado de las baterías y las condiciones meteorológicas.</p>
+  <p>Las posiciones de captura se corrigieron mediante PPK con el vértice LE-12 como base, y los seis puntos de control terrestre se señalizaron en terreno para el ajuste posterior del modelo.</p>
+  <div class="datos">
+    <div class="dato" style="width:200px"><p class="t">Imágenes</p><p class="v">489</p></div>
+    <div class="dato" style="width:200px"><p class="t">Altura media</p><p class="v">92,2 m</p></div>
+    <div class="dato" style="width:200px"><p class="t">Traslapes</p><p class="v">75 % · 75 %</p></div>
+    <div class="dato" style="width:200px"><p class="t">Cobertura</p><p class="v">0,548 km²</p></div>
+  </div>
+  <div class="figura"><img src="img/fotos_fotogrametria.jpg" alt="Dron y fotografía aérea" loading="lazy"></div>
+
+  <h4>Nube de puntos</h4>
+  <p>En Agisoft Metashape se alineó la totalidad de las imágenes del vuelo, lo que permitió generar una nube de puntos densa del cauce y sus márgenes. Esta nube se clasificó posteriormente en ArcGIS Pro para separar el terreno de la vegetación y las construcciones.</p>
+  <div class="datos">
+    <div class="dato" style="width:200px"><p class="t">Imágenes alineadas</p><p class="v">100 %</p></div>
+    <div class="dato" style="width:200px"><p class="t">Puntos generados</p><p class="v">339,3 millones</p></div>
+    <div class="dato" style="width:200px"><p class="t">Superficie cubierta</p><p class="v">0,76 km²</p></div>
+    <div class="dato" style="width:200px"><p class="t">Error de reproyección</p><p class="v">1,19 px</p></div>
+  </div>
+  <div class="figura"><img src="img/nube_puntos.jpg" alt="Nube de puntos del área de estudio" loading="lazy"></div>
+
+  <h4>Ortomosaico</h4>
+  <p>El postprocesamiento PPK en Emlid Studio obtuvo solución en casi la totalidad de las posiciones de captura y, tras el ajuste con los seis puntos de control, el modelo alcanzó un error inferior al tamaño del píxel. Con ello se generó un ortomosaico georreferenciado de alta resolución de toda el área de estudio.</p>
+  <div class="datos">
+    <div class="dato" style="width:200px"><p class="t">Solución PPK</p><p class="v">99,8 %</p></div>
+    <div class="dato" style="width:200px"><p class="t">Error en GCP</p><p class="v">1,01 cm</p></div>
+    <div class="dato" style="width:200px"><p class="t">Resolución (GSD)</p><p class="v">2,44 cm/píxel</p></div>
+  </div>
+  <div class="figura"><img src="img/ortomosaico.jpg" alt="Ortomosaico del área de estudio" loading="lazy"></div>
+
+  <!-- 4.3 -->
+  <h3>4.3 Procesamiento SIG de la nube de puntos</h3>
+  <h4>Filtrado y clasificación</h4>
+  <p>La nube de puntos incluye todos los elementos sobre la superficie, como vegetación y construcciones, por lo que se filtró en ArcGIS Pro para conservar solo los puntos representativos del terreno. Primero se recortó al área cercana a la quebrada y luego se clasificó manualmente en terreno, estructuras, vegetación y ruido.</p>
+  <p>Para el modelo se conservaron los puntos de terreno y los del muro de gaviones, ya que esta estructura se ubica en la orilla del cauce e influye directamente en el escurrimiento.</p>
+  <div class="datos">
+    <div class="dato"><p class="t">Nube original</p><p class="v">339,3 millones</p></div>
+    <div class="dato"><p class="t">Nube filtrada</p><p class="v">79,1 millones</p></div>
+    <div class="dato"><p class="t">Reducción</p><p class="v">76,7 %</p></div>
+  </div>
+  <div class="figura"><img src="img/corte_nube_filtrada.jpg" alt="Corte transversal de la nube clasificada" loading="lazy"></div>
+
+  <h4>Modelo digital de terreno y curvas de nivel</h4>
+  <p>Con los puntos filtrados se generó el MDT en ArcGIS Pro mediante interpolación por triangulación. Las cotas descienden de norte a sur, siguiendo el sentido natural del escurrimiento.</p>
+  <p>A partir del MDT se generaron curvas de nivel cada 0,3 m. Se usó un intervalo menor que el de 0,5 m que establece el Manual de Carreteras, para representar con más detalle los sectores de pendiente suave y los cambios en los taludes.</p>
+  <div class="datos">
+    <div class="dato" style="width:200px"><p class="t">Resolución MDT</p><p class="v">5 cm</p></div>
+    <div class="dato" style="width:200px"><p class="t">Rango de cotas</p><p class="v">625 – 723 m</p></div>
+    <div class="dato" style="width:200px"><p class="t">Desnivel del área</p><p class="v">98,28 m</p></div>
+    <div class="dato" style="width:200px"><p class="t">Curvas de nivel</p><p class="v">Cada 0,3 m</p></div>
+  </div>
+  <div class="figura"><img src="img/MDT_rotado.jpg" alt="Modelo digital de terreno de la Quebrada de Leiva" loading="lazy"></div>
+
+  <!-- 4.4 -->
+  <h3>4.4 Levantamiento topográfico</h3>
+  <h4>Medición del muro de gaviones en terreno</h4>
+  <p>El muro de gaviones se levantó mediante GNSS en modalidad RTK, con amarre al vértice LE-12. Se midieron los puntos que definen su geometría, como el coronamiento y el pie, además del sector donde el muro se encuentra derrumbado, ya que la fotogrametría tiene limitaciones para representar con precisión estructuras verticales.</p>
+  <p>En la misma jornada se realizó un levantamiento complementario con estación total.</p>
+  <div class="datos">
+    <div class="dato"><p class="t">Método</p><p class="v">GNSS RTK</p></div>
+    <div class="dato"><p class="t">Amarre</p><p class="v">Vértice LE-12</p></div>
+    <div class="dato"><p class="t">Elementos medidos</p><p class="v">Coronamiento y pie</p></div>
+  </div>
+  <div class="nota">
+    <h5>Datos de estación total no considerados</h5>
+    <p>La estación total Topcon GM50 no cuenta con un certificado de calibración vigente, por lo que sus datos se descartaron. La información topográfica final se basa en las mediciones GNSS y en el levantamiento fotogramétrico.</p>
+  </div>
+  <div class="figura"><img src="img/fotos_topografia.jpg" alt="Levantamiento topográfico en terreno" loading="lazy"></div>
+
+  <h4>Integración del muro a la superficie del terreno</h4>
+  <p>En Autodesk Civil 3D, los puntos RTK del muro se unieron mediante polilíneas 3D que definen su coronamiento y pie, y se usaron como líneas de rotura para generar una superficie independiente del muro.</p>
+  <p>Esa superficie se incorporó a la superficie fotogramétrica, editando manualmente la triangulación en las zonas de unión para eliminar triángulos inconsistentes. El resultado es una superficie integrada que combina el detalle de la fotogrametría con la precisión del RTK, y que representa correctamente las caras verticales del muro.</p>
+  <div class="figura"><img src="img/superficie_integrada.jpg" alt="Superficie final integrada" loading="lazy"></div>
+
+  <!-- 4.5 -->
+  <h3>4.5 Catastro de los muros de gaviones</h3>
+  <h4>Inspección en terreno</h4>
+  <p>Para registrar de forma uniforme el estado de los muros de gaviones se diseñó el formulario digital "Catastro de Puntos Críticos – Quebrada de Leiva" en ArcGIS Survey123. Durante la inspección se recorrió la extensión de los muros y en cada punto crítico se registró:</p>
+  <ul>
+    <li>Código del gavión, ubicación GPS y componente inspeccionado (pie, cuerpo intermedio o corona).</li>
+    <li>Tipo de falla o amenaza: impacto de rocas o sedimentos, socavación, pérdida de material o rotura de malla, deformación y acumulación de vegetación o basura.</li>
+    <li>Nivel de severidad: leve, moderado o severo.</li>
+    <li>Fotografías panorámicas y de detalle, junto con observaciones del entorno.</li>
+  </ul>
+  <div class="figura"><img src="img/fotos_catastro.jpg" alt="Inspección del muro de gaviones" loading="lazy"></div>
+
+  <h4>Base de datos obtenida</h4>
+  <p>La inspección dio como resultado una base de datos georreferenciada con los puntos críticos de los dos muros de gaviones identificados en la quebrada. Las variables principales del formulario quedaron completas en todos los registros, lo que permite su análisis estadístico y su integración en ArcGIS Pro con los demás resultados del proyecto.</p>
+  <div class="datos">
+    <div class="dato" style="width:200px"><p class="t">Puntos críticos</p><p class="v">18 registros</p></div>
+    <div class="dato" style="width:200px"><p class="t">Muros inspeccionados</p><p class="v">2</p><p class="s">GAV-LEIVA-01 · GAV-LEIVA-02</p></div>
+    <div class="dato" style="width:200px"><p class="t">Registro fotográfico</p><p class="v">36 fotografías</p><p class="s">18 panorámicas · 18 de detalle</p></div>
+    <div class="dato" style="width:200px"><p class="t">Completitud</p><p class="v">100 %</p><p class="s">Variables principales</p></div>
+  </div>
+
+  <!-- 4.6 -->
+  <h3>4.6 Teledetección</h3>
+  <p>Para analizar los cambios en la superficie de la quebrada asociados a sus eventos de activación, se evaluaron dos tipos de imágenes satelitales: imágenes radar (SAR) e imágenes multiespectrales.</p>
+
+  <h4>4.6.1 Imágenes radar (SAR)</h4>
+  <p>Inicialmente se planteó un análisis con imágenes Sentinel-1 GRD, en polarizaciones VV y VH, ya que el radar entrega información independiente de la iluminación solar y de la nubosidad. Las escenas anteriores y posteriores al evento de julio de 2026 se preprocesaron en ESA SNAP hasta su conversión a decibeles y luego se compararon en ArcGIS Pro para detectar cambios en la retrodispersión.</p>
+  <p>Al procesar las imágenes, la retrodispersión no mostró una respuesta diferenciable en la Quebrada de Leiva entre ambas fechas, por lo que no fue posible identificar cambios asociados al evento.</p>
+  <div class="nota">
+    <h5>Análisis radar no considerado</h5>
+    <p>Como las imágenes radar no entregaron información útil sobre la quebrada, el análisis multitemporal se realizó únicamente con imágenes multiespectrales.</p>
+  </div>
+  <div class="figura"><img src="img/radar_antes_durante.jpg" alt="Retrodispersión antes y durante el evento" loading="lazy"></div>
+
+  <h4>4.6.2 Imágenes multiespectrales</h4>
+  <p>Para el análisis multitemporal se descargaron desde la plataforma Copernicus imágenes Sentinel-2 del producto L2A, que incorpora corrección atmosférica y entrega valores de reflectancia de superficie. Para cada periodo se seleccionó una imagen anterior y otra posterior al evento de activación de la quebrada, con una nubosidad igual o inferior al 15 %.</p>
+  <div class="datos">
+    <div class="dato"><p class="t">Satélite</p><p class="v">Sentinel-2 L2A</p></div>
+    <div class="dato"><p class="t">Resolución espacial</p><p class="v">20 m</p></div>
+    <div class="dato"><p class="t">Nubosidad máxima</p><p class="v">15 %</p></div>
+  </div>
+  <h5>Periodos analizados</h5>
+  <table style="max-width:640px">
+    <thead><tr><th>Periodo</th><th>Imagen anterior</th><th>Imagen posterior</th></tr></thead>
+    <tbody>
+      <tr><td>2017</td><td>29/04/2017</td><td>19/05/2017</td></tr>
+      <tr><td>2022</td><td>17/06/2022</td><td>07/07/2022</td></tr>
+      <tr><td>2024</td><td>02/05/2024</td><td>16/06/2024</td></tr>
+      <tr><td>2026</td><td>11/07/2026</td><td>20/08/2026</td></tr>
+    </tbody>
+  </table>
+
+  <h5>Índices espectrales y clasificación supervisada</h5>
+  <p>En ArcGIS Pro se calcularon dos índices para cada imagen: el NDVI, a partir de las bandas del infrarrojo cercano y del rojo, que permite identificar la presencia y actividad de la vegetación, y el NDWI, a partir de las bandas verde e infrarrojo cercano, que permite reconocer superficies asociadas al agua.</p>
+  <p>Luego se aplicó una clasificación supervisada mediante Random Forest, usando polígonos de muestreo representativos de cada cobertura. El 70 % de las muestras se usó para entrenar el modelo y el 30 % para validarlo. Las categorías definidas fueron:</p>
+  <ul>
+    <li>Imagen RGB: vegetación, suelo desnudo, áreas construidas y cuerpos de agua.</li>
+    <li>NDVI: superficie sin vegetación, suelo desnudo, vegetación escasa y vegetación densa.</li>
+    <li>NDWI: sequía, sequía escasa, potencialmente húmedo y cuerpos de agua.</li>
+  </ul>
+  <div class="figura"><img src="img/muestras_entrenamiento.jpg" alt="Muestras de entrenamiento para la clasificación supervisada" loading="lazy"></div>
+
+  <h5>Rásteres clasificados</h5>
+  <p>El procedimiento se aplicó a las imágenes anteriores y posteriores de cada periodo, obteniendo los rásteres clasificados que se usaron para cuantificar las superficies de cada cobertura. La validación con las muestras de control mostró una alta concordancia entre las clases asignadas y las coberturas observadas.</p>
+  <div class="datos">
+    <div class="dato"><p class="t">Rásteres clasificados</p><p class="v">16</p></div>
+    <div class="dato"><p class="t">Exactitud global</p><p class="v">88,9 – 99,1 %</p></div>
+    <div class="dato"><p class="t">Índice Kappa</p><p class="v">0,82 – 0,99</p></div>
+  </div>
+  <div class="figura"><img src="img/ndvi_2022_antes_despues.jpg" alt="NDVI clasificado 2022, antes y después del evento" loading="lazy"></div>
+
+  <!-- 4.7 -->
+  <h3>4.7 Procesamiento SIG de la simulación de escorrentía</h3>
+  <h4>Preparación del terreno</h4>
+  <p>En ArcGIS Pro, el modelo de elevación fotogramétrico se acondicionó con Fill y se analizó con Flow Direction y Flow Accumulation para identificar las direcciones y zonas de concentración del flujo. Luego se configuró una escena local 3D con las edificaciones del área de estudio, como base para la simulación.</p>
+  <div class="figura"><img src="img/escena_3D.jpg" alt="Escena local 3D de la Quebrada de Leiva" loading="lazy"></div>
+
+  <h4>Escenario de precipitación</h4>
+  <p>Como referencia se consideró el temporal del 16 al 21 de julio de 2026, que registró cerca de 164,5 mm en la estación de Vicuña. Al no contar con registros horarios verificados, se definió un escenario exploratorio de 70 mm en cinco horas, con intensidades que aumentan hasta la tercera hora y luego disminuyen. Este escenario no reconstruye el evento histórico ni está asociado a un periodo de retorno.</p>
+  <table style="max-width:520px">
+    <thead><tr><th>Intervalo</th><th>Intensidad (mm/h)</th><th>Acumulado (mm)</th></tr></thead>
+    <tbody>
+      <tr><td>Hora 1</td><td>7</td><td>7</td></tr>
+      <tr><td>Hora 2</td><td>14</td><td>21</td></tr>
+      <tr><td>Hora 3</td><td>23</td><td>44</td></tr>
+      <tr><td>Hora 4</td><td>17</td><td>61</td></tr>
+      <tr><td>Hora 5</td><td>9</td><td><b>70</b></td></tr>
+    </tbody>
+  </table>
+
+  <h4>Configuración del modelo</h4>
+  <p>La simulación se ejecutó con la herramienta Flood Simulation de ArcGIS Pro 3.4, en modo Rainfall, distribuyendo la precipitación en intervalos de una hora, con un tamaño de celda de 0,255 m y una evaporación de 0 mm/h. No se incorporaron rásteres de profundidad inicial del agua ni de infiltración.</p>
+  <div class="figura"><img src="img/simulacion_escorrentia.jpg" alt="Simulación de escorrentía superficial" loading="lazy"></div>
+</section>
+
+<hr class="separador">
+
+<!-- 05 PRODUCTOS -->
+<section class="seccion" id="productos">
+  <p class="etiqueta">05 · Productos y resultados</p>
+  <h2>Productos finales y su interpretación</h2>
+  <p class="grande">A continuación se presentan los planos y cartografías generados en el proyecto. Cada uno va acompañado de la interpretación de sus resultados, que en conjunto permiten caracterizar el estado actual de la Quebrada de Leiva y reconocer sus sectores críticos.</p>
+
+  <!-- 5.1 -->
+  <h3>5.1 Monografía del vértice geodésico LE-12</h3>
+  <p>La monografía actualiza la información del vértice LE-12 con las coordenadas obtenidas en el procesamiento GNSS. Además de sus coordenadas, documenta su materialización, un cajetín de hormigón de 30 × 30 cm con barra de acero central e inscripción DOH 2017, y su ubicación en el sector Calingasta, a 1 m de la calle 18 de Septiembre. Esto permite volver a ubicarlo y reutilizarlo como referencia en futuros levantamientos de la comuna.</p>
+  <div class="figura"><img src="img/monografia_LE12.jpg" alt="Monografía del vértice geodésico LE-12" loading="lazy"></div>
+
+  <!-- 5.2 -->
+  <h3>5.2 Modelo digital de terreno</h3>
+  <p>El MDT muestra un descenso continuo de las cotas de norte a sur, siguiendo el sentido natural del escurrimiento de la quebrada. Las cotas más altas se ubican en la cabecera del área de estudio y las más bajas hacia su extremo sur, en dirección a la confluencia con el río Elqui. Este gradiente define el recorrido del flujo durante los eventos de activación y concentra el escurrimiento en el fondo del cauce.</p>
+  <div class="datos">
+    <div class="dato"><p class="t">Cota máxima</p><p class="v">723,69 m</p></div>
+    <div class="dato"><p class="t">Cota mínima</p><p class="v">625,41 m</p></div>
+    <div class="dato"><p class="t">Desnivel del área</p><p class="v">98,28 m</p></div>
+  </div>
+  <div class="figura"><img src="img/cartografia_MDT.jpg" alt="Cartografía del modelo digital de terreno" loading="lazy"></div>
+
+  <!-- 5.3 -->
+  <h3>5.3 Ortomosaico</h3>
+  <p>El ortomosaico se presenta en dos láminas a escala 1:1.000, divididas en cuatro sectores a lo largo de la quebrada. Muestra el estado actual del cauce, sus márgenes y el entorno inmediato, junto con la ubicación de los seis puntos de control y el vértice LE-12.</p>
+  <p>En los sectores N°1 y N°2 el cauce limita con viviendas del sector Calingasta y con el muro de gaviones en su margen izquierdo. En los sectores N°3 y N°4 la quebrada cruza la Ruta 41-CH y avanza hacia su confluencia con el río Elqui, entre zonas agrícolas e infraestructura cercana al cauce.</p>
+  <div class="datos">
+    <div class="dato"><p class="t">Resolución (GSD)</p><p class="v">2,44 cm</p></div>
+    <div class="dato"><p class="t">Escala de los sectores</p><p class="v">1:1.000</p></div>
+    <div class="dato"><p class="t">Error en GCP</p><p class="v">1,01 cm</p></div>
+  </div>
+  <div class="figura"><img src="img/ortomosaico_lamina1.jpg" alt="Plano del ortomosaico, lámina 1 de 2" loading="lazy"></div>
+  <div class="figura"><img src="img/ortomosaico_lamina2.jpg" alt="Plano del ortomosaico, lámina 2 de 2" loading="lazy"></div>
+
+  <!-- 5.4 -->
+  <h3>5.4 Perfil longitudinal y secciones transversales</h3>
+  <p>El perfil longitudinal muestra un descenso continuo del cauce de norte a sur. La pendiente se mantiene relativamente constante en los tres primeros tramos, entre 5,2 % y 5,9 %, y disminuye a la mitad en el tramo final, donde el flujo pierde velocidad al acercarse al río Elqui y favorece la acumulación de agua y sedimentos.</p>
+  <h5>Pendiente media por tramo del eje</h5>
+  <table style="max-width:900px;font-size:15px">
+    <thead><tr><th>Tramo</th><th>Progresivas</th><th>Sector</th><th>Cota inicial (m)</th><th>Cota final (m)</th><th>Desnivel (m)</th><th>Pendiente media</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>0+000 – 0+460</td><td>Alto</td><td>715,59</td><td>689,85</td><td>25,74</td><td>5,6 %</td></tr>
+      <tr><td>2</td><td>0+480 – 0+940</td><td>Medio</td><td>688,52</td><td>661,53</td><td>26,99</td><td>5,9 %</td></tr>
+      <tr><td>3</td><td>0+960 – 1+420</td><td>Medio-bajo</td><td>660,66</td><td>636,92</td><td>23,74</td><td>5,2 %</td></tr>
+      <tr><td>4</td><td>1+440 – 1+738</td><td>Bajo</td><td>635,58</td><td>627,20</td><td>8,38</td><td>2,8 %</td></tr>
+      <tr style="font-weight:700"><td>Total</td><td>0+000 – 1+738</td><td>Eje completo</td><td>715,59</td><td>627,20</td><td>88,39</td><td>5,1 %</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:20px">Las secciones transversales confirman que el escurrimiento se concentra en el fondo de la quebrada, entre taludes más elevados. Entre las progresivas 0+440 y 0+620 se registra el muro de gaviones en el margen izquierdo, como un escalón vertical de entre 3,4 y 4,8 m de altura. En la sección 0+460 este escalón desaparece y el margen desciende de forma gradual, lo que coincide con el sector donde se registró el derrumbe del muro.</p>
+  <div class="figura"><img src="img/perfiles_lamina1.jpg" alt="Perfil longitudinal y secciones, lámina 1 de 4" loading="lazy"></div>
+  <div class="figura"><img src="img/perfiles_lamina2.jpg" alt="Perfil longitudinal y secciones, lámina 2 de 4" loading="lazy"></div>
+  <div class="figura"><img src="img/perfiles_lamina3.jpg" alt="Perfil longitudinal y secciones, lámina 3 de 4" loading="lazy"></div>
+  <div class="figura"><img src="img/perfiles_lamina4.jpg" alt="Perfil longitudinal y secciones, lámina 4 de 4" loading="lazy"></div>
+  <div class="figura"><img src="img/secciones_muro.jpg" alt="Secciones transversales en el sector del muro de gaviones" loading="lazy"></div>
+
+  <!-- 5.5 -->
+  <h3>5.5 Pendientes del área de estudio</h3>
+  <p>La cartografía de pendientes muestra que el fondo del cauce presenta pendientes bajas a moderadas, mientras que en sus costados se forman franjas continuas de alta pendiente que corresponden a taludes y márgenes escarpados. Esta distribución confirma que la Quebrada de Leiva es un cauce encajonado, donde el flujo queda confinado entre sus márgenes. Los sectores escarpados son los más susceptibles a erosión y desprendimientos cuando la quebrada se activa.</p>
+  <div class="datos">
+    <div class="dato" style="border-top-color:#52B151"><p class="t">Menor a 8 %</p><p class="v">36,3 %</p>
+      <div class="franja"><span style="width:25%;background:#1A9641"></span><span style="width:25%;background:#52B151"></span><span style="width:25%;background:#8ACC62"></span><span style="width:25%;background:#C4E687"></span></div>
+      <p class="s">Clases A – D · fondo del cauce</p></div>
+    <div class="dato" style="border-top-color:#FED790"><p class="t">Entre 8 y 30 %</p><p class="v">38,3 %</p>
+      <div class="franja"><span style="width:50%;background:#FFFFBF;box-shadow:inset 0 0 0 1px #E6E3A8"></span><span style="width:50%;background:#FED790"></span></div>
+      <p class="s">Clases E – F · zonas de transición</p></div>
+    <div class="dato" style="border-top-color:#EA633E"><p class="t">Mayor a 30 %</p><p class="v">25,4 %</p>
+      <div class="franja"><span style="width:33.33%;background:#FDAE61"></span><span style="width:33.33%;background:#EA633E"></span><span style="width:33.34%;background:#D7191C"></span></div>
+      <p class="s">Clases G – I · taludes y muro</p></div>
+  </div>
+  <div class="figura"><img src="img/cartografia_pendientes.jpg" alt="Cartografía de pendientes" loading="lazy"></div>
+
+  <!-- 5.6 -->
+  <h3>5.6 Simulación de escorrentía superficial</h3>
+  <p>La simulación muestra que el agua sigue principalmente la forma del cauce y se concentra en las zonas más bajas del terreno. A partir de su interpretación se reconocieron tres sectores de interés, donde el escurrimiento se acerca a viviendas, calles u obras de protección, o donde el agua tiende a expandirse.</p>
+
+  <h4>Sector 1 · Calingasta y calles próximas al cauce</h4>
+  <p>El agua que desciende desde los sectores más altos puede alcanzar las calles de Calingasta y desplazarse siguiendo su inclinación, generando escurrimiento fuera del cauce natural. Esto puede concentrar agua en sectores bajos de las calles e intersecciones, lo que expone la infraestructura vial y los espacios habitados.</p>
+  <div class="figura"><img src="img/sim_sector1.jpg" alt="Sector 1, Calingasta" loading="lazy"></div>
+
+  <h4>Sector 2 · Tramo medio y muros de gaviones</h4>
+  <p>En el tramo medio, las trayectorias de escurrimiento se aproximan a los muros de gaviones y a viviendas cercanas. Al cruzar este resultado con el catastro, los puntos con deformaciones, pérdida de material o rotura de malla coinciden con sectores próximos al cauce, por lo que estas estructuras requieren una evaluación más detallada.</p>
+  <div class="figura"><img src="img/sim_sector2.jpg" alt="Sector 2, tramo medio" loading="lazy"></div>
+
+  <h4>Sector 3 · Tramo inferior y confluencia con el río Elqui</h4>
+  <p>En el tramo inferior se observa la mayor extensión del agua, sobre todo cerca de la confluencia con el río Elqui. Durante lluvias intensas, la coincidencia de aportes de la quebrada y del río podría favorecer la expansión del agua en este sector.</p>
+  <p class="pequeno">La simulación no permite determinar por sí sola la influencia del nivel del río Elqui sobre el comportamiento de la quebrada.</p>
+  <div class="figura"><img src="img/sim_sector3.jpg" alt="Sector 3, confluencia con el río Elqui" loading="lazy"></div>
+  <div class="centro">
+    <a class="boton" href="ENLACE_DEL_VIDEO" target="_blank" rel="noopener">▶ Ver animación de la simulación</a>
+  </div>
+
+  <!-- 5.7 -->
+  <h3>5.7 Análisis multitemporal NDVI y NDWI</h3>
+  <p>Las cartografías comparan, para cada evento, la imagen anterior y la posterior a las precipitaciones. El NDVI muestra los cambios en la cobertura vegetal y el NDWI los cambios en la humedad superficial y en los cuerpos de agua del entorno de la quebrada.</p>
+
+  <h4>Periodo 2017</h4>
+  <p>Tras el sistema frontal de mayo, el suelo desnudo siguió predominando y la vegetación escasa disminuyó en 17,11 ha, posiblemente porque la imagen posterior se tomó solo seis días después del evento. En cambio, el NDWI mostró una disminución de 107,94 ha en las superficies secas y los cuerpos de agua prácticamente se duplicaron, lo que refleja el aumento de humedad tras las precipitaciones.</p>
+  <div class="figura"><img src="img/ndvi_2017.jpg" alt="Análisis multitemporal NDVI 2017" loading="lazy"></div>
+  <div class="figura"><img src="img/ndwi_2017.jpg" alt="Análisis multitemporal NDWI 2017" loading="lazy"></div>
+
+  <h4>Periodo 2022</h4>
+  <p>El NDVI registró una disminución de 47,53 ha en la superficie con vegetación, equivalente al 16,32 % de la vegetación inicial. El NDWI se mantuvo relativamente estable, con una leve tendencia hacia condiciones más secas y una reducción de los cuerpos de agua, lo que indica que este evento generó un menor aporte de humedad en el entorno.</p>
+  <div class="figura"><img src="img/ndvi_2022.jpg" alt="Análisis multitemporal NDVI 2022" loading="lazy"></div>
+  <div class="figura"><img src="img/ndwi_2022.jpg" alt="Análisis multitemporal NDWI 2022" loading="lazy"></div>
+
+  <h4>Periodo 2024</h4>
+  <p>Tras el sistema frontal de junio, la superficie con vegetación aumentó en 41,01 ha, destacando la vegetación densa con un incremento del 32,91 %. Las superficies potencialmente húmedas crecieron un 72,34 %, en concordancia con los cerca de 80 mm registrados en Vicuña, ya que la imagen posterior se tomó solo dos días después del evento.</p>
+  <div class="figura"><img src="img/ndvi_2024.jpg" alt="Análisis multitemporal NDVI 2024" loading="lazy"></div>
+  <div class="figura"><img src="img/ndwi_2024.jpg" alt="Análisis multitemporal NDWI 2024" loading="lazy"></div>
+
+  <h4>Periodo 2026</h4>
+  <p>Es el periodo con los cambios más marcados. Tras las intensas precipitaciones de julio y agosto, el suelo desnudo se redujo a la mitad y la vegetación escasa pasó a ser la cobertura predominante. Los cuerpos de agua aumentaron casi cinco veces, debido a la nueva activación de la quebrada el 15 de agosto, cinco días antes de la imagen posterior.</p>
+  <div class="datos">
+    <div class="dato"><p class="t">Suelo desnudo</p><p class="v">− 51,38 %</p></div>
+    <div class="dato"><p class="t">Vegetación</p><p class="v">+ 143,56 %</p></div>
+    <div class="dato"><p class="t">Cuerpos de agua</p><p class="v">+ 384,12 %</p></div>
+  </div>
+  <div class="figura"><img src="img/ndvi_2026.jpg" alt="Análisis multitemporal NDVI 2026" loading="lazy"></div>
+  <div class="figura"><img src="img/ndwi_2026.jpg" alt="Análisis multitemporal NDWI 2026" loading="lazy"></div>
+</section>
+
+<footer>
+  Proyecto de título · Ingeniería en Geomensura y Geomática · INACAP La Serena · 2026<br>
+  Krishna Bórquez · Fabiola Gutiérrez · Antonia Trujillo · Docente guía: Eduardo Araya Vidal
+</footer>
+
+</body>
+</html>
